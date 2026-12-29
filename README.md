@@ -1,3 +1,13 @@
+> **给 AI 智能体**：把下面这段直接交给你的智能体，它就能自动下载并安装（点代码块右上角可复制）。
+
+```text
+帮我在这台 Mac 上安装 trae4054watch（macOS arm64 菜单栏工具）：
+1. 先读 https://raw.githubusercontent.com/thiswind/trae4054watch/main/README.md
+2. 按其中「方式一：下载 Release」：下载最新 Release（https://github.com/thiswind/trae4054watch/releases/latest）里的 trae4054watch_*_darwin_arm64.tar.gz
+3. 解压后执行 bash install.sh
+4. 用 launchctl list | grep trae4054watch 验证已安装并运行，最后告诉我结果
+```
+
 # trae4054watch
 
 Trae CN 自定义模型 4054 报错的自动恢复工具（macOS 菜单栏常驻）。
