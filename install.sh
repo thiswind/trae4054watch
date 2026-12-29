@@ -14,4 +14,14 @@ codesign --force --sign - ~/.local/bin/trae4054watch ~/.local/bin/trae4054-count
 # 安装 LaunchAgent（登录后自动启动）
 ~/.local/bin/trae4054watch -install
 
+# 如果包里带了 Trae4054Watch.app，拷到 /Applications，方便从启动台 / Spotlight 打开
+if [ -d Trae4054Watch.app ]; then
+  rm -rf /Applications/Trae4054Watch.app 2>/dev/null || true
+  if cp -R Trae4054Watch.app /Applications/ 2>/dev/null; then
+    xattr -dr com.apple.quarantine /Applications/Trae4054Watch.app 2>/dev/null || true
+    codesign --force --deep --sign - /Applications/Trae4054Watch.app >/dev/null 2>&1 || true
+    echo "已安装 /Applications/Trae4054Watch.app（可从启动台 / Spotlight 打开）"
+  fi
+fi
+
 echo "安装完成。菜单栏会出现 T4054 状态项，点开即可看到菜单。"

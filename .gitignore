@@ -1,6 +1,9 @@
 # 编译产物
 /trae4054watch
 /trae4054-countdown
+/Trae4054Watch.app
+/AppIcon.icns
+/icon.png
 
 # macOS
 .DS_Store

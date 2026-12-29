@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	"github.com/getlantern/systray"
@@ -468,6 +469,20 @@ func runMenuBar(w *Watcher) {
 	})
 }
 
+// acquireSingleInstance 用文件锁保证只跑一个实例（LaunchAgent 与 .app 双击可能各起一个）
+func acquireSingleInstance() (*os.File, bool) {
+	lockPath := filepath.Join(home(), "Library", "Logs", "trae4054watch.lock")
+	f, err := os.OpenFile(lockPath, os.O_CREATE|os.O_RDWR, 0o644)
+	if err != nil {
+		return nil, true
+	}
+	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		f.Close()
+		return nil, false
+	}
+	return f, true
+}
+
 func main() {
 	flag.Parse()
 
@@ -497,5 +512,11 @@ func main() {
 	}
 
 	w := &Watcher{}
+	lock, ok := acquireSingleInstance()
+	if !ok {
+		fmt.Println("trae4054watch 已在运行，无需重复启动")
+		return
+	}
+	defer lock.Close()
 	runMenuBar(w)
 }

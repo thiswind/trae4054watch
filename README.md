@@ -63,7 +63,21 @@ bash install.sh
 
 > 如果 macOS 提示「无法验证开发者」：在终端执行 `xattr -dr com.apple.quarantine ~/.local/bin/trae4054watch ~/.local/bin/trae4054-countdown`，再跑一次 `~/.local/bin/trae4054watch -install`。
 
-### 方式二：从源码编译
+### 方式二：App 包（从启动台 / Spotlight 打开）
+
+如果不想每次都在终端敲命令，可以做一个 `Trae4054Watch.app` 放进 `/Applications`：
+
+```bash
+# 在源码目录里（或 Release 包解压目录里）
+bash make_app.sh /Applications
+```
+
+之后可以在启动台或 Spotlight 搜 `Trae4054Watch` 双击启动；它是 `LSUIElement` 应用，只在菜单栏驻留、不占 Dock。
+
+- **单实例保护**：LaunchAgent 已经拉起一份时，再点 App 会提示「已在运行，无需重复启动」并退出，不会起两份。
+- 菜单栏里点「退出」后，**下次开机仍会由 LaunchAgent 自动启动**；想手动再起就点 App 或终端跑 `~/.local/bin/trae4054watch`。
+
+### 方式三：从源码编译
 
 要求：macOS、Go 1.21+、Xcode 命令行工具（`swiftc`）、CGO。
 
