@@ -8,6 +8,10 @@
 4. 用 launchctl list | grep trae4054watch 验证已安装并运行，最后告诉我结果
 ```
 
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Trae4054Watch icon">
+</p>
+
 # trae4054watch
 
 Trae CN 自定义模型 4054 报错的自动恢复工具（macOS 菜单栏常驻）。
