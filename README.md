@@ -37,6 +37,24 @@ Custom model internal error occurred. Please check the proxy response for detail
 
 ## 安装
 
+### 方式一：下载 Release（推荐）
+
+只提供 **macOS arm64（Apple Silicon）** 的预编译包，和作者本机环境一致（macOS 27 / Apple Silicon）。
+
+从 [Releases](../../releases) 下载 `trae4054watch_<版本>_darwin_arm64.tar.gz`，解压后：
+
+```bash
+tar -xzf trae4054watch_0.1.0_darwin_arm64.tar.gz
+cd trae4054watch_0.1.0_darwin_arm64
+bash install.sh
+```
+
+脚本会：把两个二进制装到 `~/.local/bin/`、去掉下载隔离标记并做 ad-hoc 签名、安装 LaunchAgent（登录自启）。
+
+> 如果 macOS 提示「无法验证开发者」：在终端执行 `xattr -dr com.apple.quarantine ~/.local/bin/trae4054watch ~/.local/bin/trae4054-countdown`，再跑一次 `~/.local/bin/trae4054watch -install`。
+
+### 方式二：从源码编译
+
 要求：macOS、Go 1.21+、Xcode 命令行工具（`swiftc`）、CGO。
 
 ```bash
